@@ -1,0 +1,141 @@
+:root {
+    --color--: #0af
+}
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    gap: 50px;
+    font-family: sans-serif;
+    background-color: #000;
+}
+h1 {
+    font-family: "Robodo" , sans-serif ;
+    font-weight: 100;
+    text-transform: uppercase;
+    word-spacing: 20px;
+    text-shadow: 0 0 4px var(--color--);
+    color: var(--color--);
+}
+.grid {
+    aspect-ratio:  1 / 1 ;
+    width: 300px;
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    grid-template-columns: repeat(3,1fr);
+    gap: 1em;
+}
+.cell {
+    border: 1px solid var(--color--);
+    border-radius: 8px;
+    cursor: pointer;
+    box-shadow:
+     0 0 4px var(--color--),
+    inset 0 0 4px var(--color--);
+    position: relative;
+}
+.x {
+    border: 1px solid green;
+    height: 100%;    
+}
+.x:after  
+{
+    content: "";
+    display: block;
+    height: 1px;
+    width: 70%;
+    background: #f00;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    translate: -50% -50%;
+    rotate: 45deg;
+    box-shadow:
+     0 0 4px #f00,
+    0 0 6px #f00,
+    0 0 8px #f00,
+    0 0 10px #f00,
+    0 0 16px #f00
+    ;
+        animation: gic 0.3s linear;
+}
+.x:before{
+     content: "";
+    display: block;
+    height: 1px;
+    width: 70%;
+    background: #f00;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    translate: -50% -50%;
+    rotate: -45deg;
+    box-shadow:
+    0 0 4px #f00,
+    0 0 6px #f00,
+    0 0 8px #f00,
+    0 0 10px #f00,
+    0 0 16px #f00
+    ;
+    animation: gic 0.3s linear;
+}
+.o:after {
+    content: "";
+    border: 1px solid #0f0;
+    width: 60%;
+    aspect-ratio:  1 / 1;
+    display: block;
+    border-radius: 50%;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    translate: -50% -50%;
+    box-shadow: 
+    0 0 2px #0f0,
+    0 0 8px #0f0,
+    inset 0 0 2px #0f0,
+    inset 0 0 6px #0f0
+    ;
+}
+.o {
+    border: 1px solid #ff0;
+    height: 100%;
+}
+#btn {
+    width: 200px;
+    height: 50px;
+    margin: 20px;
+    background: none;
+    color: var(--color--);
+    text-transform: uppercase;
+    letter-spacing: 5px;
+    border: 1px solid var(--color--);
+    border-radius: 8px;
+    cursor: pointer;
+    box-shadow:
+     0 0 4px var(--color--),
+    inset 0 0 4px var(--color--);
+}
+#btn:hover {
+    background: var(--color--);
+    color: #000;
+    transition: 0.3s;
+}
+#p {
+    color: #f10;
+    text-align: center;
+}
+@keyframes gic {
+ 0% {
+    width: 0;
+ }
+ 100% {
+    width: 70%;
+ }
+}
